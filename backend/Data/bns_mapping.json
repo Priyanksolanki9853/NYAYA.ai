@@ -3,28 +3,56 @@
     "topic": "Murder",
     "ipc": "Section 302",
     "bns": "Section 103",
-    "desc": "Punishment for murder. The definition remains largely similar but creates new categories for mob lynching.",
-    "keywords": ["murder", "kill", "302", "killed", "hatya"]
+    "desc": "Punishment for murder. Retains death/life imprisonment and adds Section 103(2) for mob lynching.",
+    "keywords": ["murder", "kill", "killed", "homicide", "hatya", "302", "103"]
   },
   {
     "topic": "Cheating",
     "ipc": "Section 420",
     "bns": "Section 318",
-    "desc": "Cheating and dishonestly inducing delivery of property. The famous number '420' is replaced by 318.",
-    "keywords": ["cheating", "fraud", "420", "scam", "dhoka"]
+    "desc": "Cheating and dishonestly inducing delivery of property. Replaces IPC 420 and covers cyber and online scams.",
+    "keywords": ["cheating", "fraud", "scam", "cyber fraud", "dhoka", "420", "318"]
   },
   {
-    "topic": "Sedition (Desh Droh)",
+    "topic": "Sedition (Acts Endangering Sovereignty)",
     "ipc": "Section 124A",
     "bns": "Section 152",
-    "desc": "Replaces Sedition with 'Acts endangering sovereignty'. It removes the word sedition but punishes secessionist activities severely.",
-    "keywords": ["sedition", "treason", "anti-national", "desh droh", "government"]
+    "desc": "IPC 124A sedition is repealed and replaced by BNS Section 152 for acts endangering sovereignty, unity, and integrity of India.",
+    "keywords": ["sedition", "treason", "anti-national", "desh droh", "sovereignty", "124a", "152"]
   },
   {
     "topic": "Rape",
     "ipc": "Section 375/376",
-    "bns": "Section 63",
-    "desc": "Sexual intercourse by a man with a woman against her will. The new code provides stricter timelines for investigation.",
-    "keywords": ["rape", "sexual assault", "assault"]
+    "bns": "Section 63/64",
+    "desc": "Sexual intercourse/assault by a man with a woman against her will. Enforces stricter timelines and victim identity protection.",
+    "keywords": ["rape", "sexual assault", "assault", "375", "376", "63", "64"]
+  },
+  {
+    "topic": "Theft",
+    "ipc": "Section 378",
+    "bns": "Section 303",
+    "desc": "Theft of property. Introduces community service as punishment for first-time petty theft under Rs 5,000.",
+    "keywords": ["theft", "steal", "stolen", "robbery", "petty theft", "chori", "378", "303"]
+  },
+  {
+    "topic": "Defamation",
+    "ipc": "Section 499/500",
+    "bns": "Section 356",
+    "desc": "Criminal defamation. Introduces community service as an alternative punishment.",
+    "keywords": ["defamation", "libel", "slander", "reputation", "499", "500", "356"]
+  },
+  {
+    "topic": "Mob Lynching",
+    "ipc": "None",
+    "bns": "Section 103(2)",
+    "desc": "First-time explicit statutory offence for murder by a group of five or more persons on protected grounds; punishable by death or life imprisonment.",
+    "keywords": ["mob", "lynching", "mob lynching", "group murder", "103(2)"]
+  },
+  {
+    "topic": "Hit and Run",
+    "ipc": "Section 304A",
+    "bns": "Section 106(2)",
+    "desc": "Causing death by rash or negligent driving and escaping without reporting to police or a magistrate; punishable with up to 10 years imprisonment.",
+    "keywords": ["hit and run", "accident", "rash driving", "negligent driving", "304a", "106(2)", "106"]
   }
 ]

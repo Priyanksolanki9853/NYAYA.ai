@@ -8,7 +8,14 @@ from dotenv import load_dotenv
 from pinecone import Pinecone
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_groq import ChatGroq
-from pypdf import PdfReader 
+from pypdf import PdfReader
+
+from rag_utils import (
+    ConstitutionKnowledgeBase,
+    hybrid_retrieve,
+    load_bns_data,
+    retrieve_bns,
+)
 
 load_dotenv()
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
@@ -24,40 +31,58 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# 1. Setup Pinecone & Embeddings
+# 1. Setup Local Knowledge Base (Exact + BM25) and Pinecone + Embeddings
+kb = ConstitutionKnowledgeBase()
+BNS_DATA = load_bns_data()
+
+index = None
+embeddings = None
 try:
-    pc = Pinecone(api_key=PINECONE_API_KEY)
-    index = pc.Index("samvidhan-index")
-    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-base-v2")
-    DB_STATUS = True
-except:
-    print("⚠️ Database offline. Switching to Pure AI Mode.")
+    if PINECONE_API_KEY:
+        pc = Pinecone(api_key=PINECONE_API_KEY)
+        index = pc.Index("samvidhan-index")
+        embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-mpnet-base-v2")
+        DB_STATUS = True
+    else:
+        raise RuntimeError("PINECONE_API_KEY not set")
+except Exception:
+    print("⚠️ Pinecone offline. Using Local Hybrid RAG (Exact + BM25) Mode.")
     DB_STATUS = False
 
-# 2. THE PROFESSIONAL BRAIN
-llm = ChatGroq(
-    temperature=0.6, # Slightly higher for creative glossary terms
-    model_name="llama-3.3-70b-versatile", 
-    groq_api_key=GROQ_API_KEY
+# 2. Separate factual low-temp LLM for RAG/Analysis and creative LLM for Quiz/Glossary
+rag_llm = ChatGroq(
+    temperature=0.1,
+    model_name="llama-3.3-70b-versatile",
+    groq_api_key=GROQ_API_KEY,
 )
 
-# 3. BNS Reference Data
-BNS_DATA = [
-    {"topic": "Murder", "ipc": "Section 302", "bns": "Section 103", "desc": "Punishment for murder. New clause added for Mob Lynching (Death Penalty)."},
-    {"topic": "Cheating", "ipc": "Section 420", "bns": "Section 318", "desc": "Cheating and dishonesty. Covers online scams now."},
-    {"topic": "Rape", "ipc": "Section 375/376", "bns": "Section 63/64", "desc": "Stricter punishment. Identity of victim protected."},
-    {"topic": "Theft", "ipc": "Section 378", "bns": "Section 303", "desc": "Theft of property. Community service added for petty theft."},
-    {"topic": "Sedition", "ipc": "Section 124A", "bns": "Section 152", "desc": "Sedition repealed. Replaced by 'Acts endangering sovereignty'."},
-    {"topic": "Defamation", "ipc": "Section 499", "bns": "Section 356", "desc": "Community service introduced as punishment."},
-    {"topic": "Mob Lynching", "ipc": "None", "bns": "Section 103(2)", "desc": "First time specific law for Mob Lynching. Punishable by death."},
-    {"topic": "Hit and Run", "ipc": "Section 304A", "bns": "Section 106(2)", "desc": "10 Years jail if driver escapes without reporting to police."}
-]
+creative_llm = ChatGroq(
+    temperature=0.6,
+    model_name="llama-3.3-70b-versatile",
+    groq_api_key=GROQ_API_KEY,
+)
 
-# --- NEW: AI GLOSSARY ENDPOINT ---
+
+def _strip_json_fences(content: str) -> str:
+    content = content.strip()
+    if "```json" in content:
+        return content.split("```json")[1].split("```")[0].strip()
+    if "```" in content:
+        return content.split("```")[1].split("```")[0].strip()
+    return content
+
+
+# --- AI GLOSSARY ENDPOINT ---
 @app.get("/glossary")
 async def get_glossary():
-    # Randomly pick a category to ensure variety
-    categories = ["Constitutional Writs", "Latin Legal Maxims", "Criminal Law Terms", "Civil Procedure", "Corporate Law", "Human Rights"]
+    categories = [
+        "Constitutional Writs",
+        "Latin Legal Maxims",
+        "Criminal Law Terms",
+        "Civil Procedure",
+        "Corporate Law",
+        "Human Rights",
+    ]
     selected_cat = random.choice(categories)
 
     prompt = f"""
@@ -71,37 +96,30 @@ async def get_glossary():
     ]
     """
     try:
-        response = await llm.ainvoke(prompt)
-        content = response.content.strip()
-        # Clean JSON
-        if "```json" in content:
-            content = content.split("```json")[1].split("```")[0].strip()
-        elif "```" in content:
-            content = content.split("```")[1].split("```")[0].strip()
-        
-        return json.loads(content)
-    except Exception as e:
-        # Fallback
+        response = await creative_llm.ainvoke(prompt)
+        return json.loads(_strip_json_fences(response.content))
+    except Exception:
         return [
             {"term": "Amicus Curiae", "desc": "A 'friend of the court' who assists the court by offering information or advice."},
             {"term": "Suo Moto", "desc": "An action taken by a court on its own authority without a formal request."},
-            {"term": "Res Judicata", "desc": "A matter that has been adjudicated by a competent court and may not be pursued further."}
+            {"term": "Res Judicata", "desc": "A matter that has been adjudicated by a competent court and may not be pursued further."},
         ]
+
 
 # --- DAILY QUIZ ENDPOINT ---
 @app.get("/daily_quiz")
 async def get_daily_quiz():
     topics = [
-        "Fundamental Rights (Article 12-35)", 
-        "Directive Principles of State Policy", 
+        "Fundamental Rights (Article 12-35)",
+        "Directive Principles of State Policy",
         "The President of India's Powers",
-        "New Bharatiya Nyaya Sanhita (BNS) changes", 
-        "Cyber Law and IT Act 2000", 
-        "Consumer Protection Rights", 
-        "Right to Information (RTI)", 
+        "New Bharatiya Nyaya Sanhita (BNS) changes",
+        "Cyber Law and IT Act 2000",
+        "Consumer Protection Rights",
+        "Right to Information (RTI)",
         "Famous Supreme Court Judgments",
         "Arrest and Bail Procedures",
-        "Women's Rights in India"
+        "Women's Rights in India",
     ]
     selected_topic = random.choice(topics)
 
@@ -118,20 +136,16 @@ async def get_daily_quiz():
     }}
     """
     try:
-        response = await llm.ainvoke(prompt)
-        content = response.content.strip()
-        if "```json" in content:
-            content = content.split("```json")[1].split("```")[0].strip()
-        elif "```" in content:
-            content = content.split("```")[1].split("```")[0].strip()
-        return json.loads(content)
-    except Exception as e:
+        response = await creative_llm.ainvoke(prompt)
+        return json.loads(_strip_json_fences(response.content))
+    except Exception:
         return {
             "question": "Which Article of the Indian Constitution abolishes Untouchability?",
             "options": ["Article 16", "Article 17", "Article 18", "Article 23"],
             "correct_index": 1,
-            "explanation": "Article 17 explicitly abolishes untouchability."
+            "explanation": "Article 17 explicitly abolishes untouchability.",
         }
+
 
 # --- PDF ANALYSIS ENDPOINT ---
 @app.post("/analyze_pdf")
@@ -140,25 +154,26 @@ async def analyze_pdf(file: UploadFile = File(...)):
         contents = await file.read()
         pdf_file = io.BytesIO(contents)
         reader = PdfReader(pdf_file)
-        
+
         text = ""
         for page in reader.pages[:5]:
-            text += page.extract_text()
-            
+            extracted = page.extract_text() or ""
+            text += extracted + "\n"
+
         if not text.strip():
             return {"result": "⚠️ I couldn't read any text from this PDF. It might be an image scan.", "source": "System"}
 
         prompt = f"""
         You are an expert Legal Analyst.
-        TASK: Analyze this uploaded legal document text.
-        DOCUMENT CONTENT: {text[:6000]} 
+        TASK: Analyze this uploaded legal document text strictly based on what appears in the document.
+        DOCUMENT CONTENT: {text[:6000]}
         OUTPUT FORMAT:
         1. **Document Type:** (e.g., Rent Agreement, Court Notice)
         2. **Core Summary:** What is this document about?
         3. **Key Dates/Deadlines:** Any important dates?
         4. **Risk Analysis:** Are there any dangerous clauses?
         """
-        response = await llm.ainvoke(prompt)
+        response = await rag_llm.ainvoke(prompt)
         return {"result": response.content, "source": f"📄 Document Analysis: {file.filename}"}
 
     except Exception as e:
@@ -170,11 +185,21 @@ async def analyze_pdf(file: UploadFile = File(...)):
 async def search_law(query: str, mode: str = "constitution", lang: str = "en"):
     print(f"\n🔎 User asked: {query} [Mode: {mode}, Lang: {lang}]")
 
-    lang_instruction = "Answer in Hindi (Devanagari script) mixed with English legal terms (Hinglish) where appropriate." if lang == "hi" else "Answer in professional English."
+    lang_norm = lang.strip().lower()
+    lang_instruction = (
+        "Answer in Hindi (Devanagari script) mixed with English legal terms (Hinglish) where appropriate."
+        if lang_norm == "hi"
+        else "Answer in professional English."
+    )
 
     # 1. DRAFTING
     draft_keywords = ["draft", "write", "create", "make", "format"]
-    is_drafting = any(word in query.lower() for word in draft_keywords) and ("agreement" in query.lower() or "affidavit" in query.lower() or "application" in query.lower())
+    doc_keywords = ["agreement", "affidavit", "application", "petition", "contract", "deed", "notice", "letter"]
+    q_lower = query.lower()
+    is_drafting = mode == "drafter" or (
+        any(word in q_lower for word in draft_keywords)
+        and any(doc in q_lower for doc in doc_keywords)
+    )
 
     if is_drafting:
         prompt = f"""
@@ -183,7 +208,7 @@ async def search_law(query: str, mode: str = "constitution", lang: str = "en"):
         Language: {lang_instruction}
         Guidelines: Use proper legal placeholders [NAME], [DATE]. Format clearly.
         """
-        response = await llm.ainvoke(prompt)
+        response = await rag_llm.ainvoke(prompt)
         return {"result": response.content, "source": "✨ AI Legal Drafter"}
 
     # 2. AI JUDGE
@@ -191,11 +216,11 @@ async def search_law(query: str, mode: str = "constitution", lang: str = "en"):
         prompt = f"""
         You are a Senior Indian Judge.
         SCENARIO: "{query}"
-        TASK: Analyze under BNS/BNSS.
+        TASK: Analyze under BNS/BNSS. Be objective and cite applicable provisions carefully without inventing non-existent sections.
         LANGUAGE: {lang_instruction}
         OUTPUT: Offense Identification, Verdict Prediction, Bail Status, Next Steps.
         """
-        response = await llm.ainvoke(prompt)
+        response = await rag_llm.ainvoke(prompt)
         return {"result": response.content, "source": "🧑‍⚖️ Virtual Judge AI"}
 
     # 3. SUMMARIZER
@@ -203,56 +228,66 @@ async def search_law(query: str, mode: str = "constitution", lang: str = "en"):
         prompt = f"""
         You are a Legal Summarizer.
         TEXT: "{query}"
-        TASK: Summarize this legal text/judgment into 5 bullet points.
+        TASK: Summarize this legal text/judgment into 5 bullet points strictly grounded in the provided text.
         LANGUAGE: {lang_instruction}
         """
-        response = await llm.ainvoke(prompt)
+        response = await rag_llm.ainvoke(prompt)
         return {"result": response.content, "source": "📄 Case Summarizer"}
 
     # 4. SIMPLIFIER
     if mode == "simplify":
         prompt = f"""
         You are a Legal Translator.
-        TASK: Simplify this legal text into plain language.
+        TASK: Simplify this legal text into plain language without altering its legal meaning.
         TEXT: "{query}"
         LANGUAGE: {lang_instruction}
         """
-        response = await llm.ainvoke(prompt)
+        response = await rag_llm.ainvoke(prompt)
         return {"result": response.content, "source": "📄 Legal Simplifier"}
 
-    # 5. STANDARD SEARCH (RAG)
+    # 5. GROUNDED HYBRID SEARCH (RAG)
     context_text = ""
     sources = []
 
-    if mode == "constitution" and DB_STATUS:
-        try:
-            query_vector = embeddings.embed_query(query)
-            search_results = index.query(vector=query_vector, top_k=3, include_metadata=True)
-            for match in search_results['matches']:
-                if match['score'] > 0.30: 
-                    context_text += match['metadata']['text'] + "\n\n"
-                    sources.append(match['id'])
-        except Exception as e:
-            print(f"DB Error: {e}")
+    if mode == "constitution":
+        matches = hybrid_retrieve(
+            query=query,
+            kb=kb,
+            pinecone_index=index if DB_STATUS else None,
+            embeddings=embeddings if DB_STATUS else None,
+            top_k=3,
+            min_vector_score=0.30,
+        )
+        for match in matches:
+            context_text += match["text"] + "\n\n"
+            sources.append(match["id"])
 
     elif mode == "bns":
-        for item in BNS_DATA:
-            if item['topic'].lower() in query.lower():
-                context_text += f"BNS Rule: Old IPC {item['ipc']} -> BNS {item['bns']}. {item['desc']}\n"
-                sources.append("BNS Database")
+        bns_hits = retrieve_bns(query, BNS_DATA, top_k=3)
+        for item in bns_hits:
+            context_text += (
+                f"Topic: {item['topic']} | Old IPC: {item['ipc']} -> New BNS: {item['bns']}. "
+                f"{item['desc']}\n"
+            )
+            sources.append(f"BNS {item['bns']}")
 
-    if not sources: sources.append("Legal AI Knowledge Base")
-    
+    if not sources:
+        sources.append("Legal AI Knowledge Base")
+
     prompt = f"""
     You are Samvidhan AI, an Indian Legal Advisor.
     QUERY: {query}
-    CONTEXT: {context_text}
+    CONTEXT:
+    {context_text.strip() if context_text.strip() else "No verified statutory context retrieved."}
     LANGUAGE: {lang_instruction}
-    INSTRUCTIONS: Use the context if relevant. Otherwise use general legal knowledge. Be professional.
+    INSTRUCTIONS:
+    1. Base your answer primarily on the verified CONTEXT above and explicitly cite the Article or BNS/IPC section numbers present in CONTEXT.
+    2. Do NOT invent Article or Section numbers that contradict or are absent from CONTEXT.
+    3. If the CONTEXT does not contain enough information to answer completely, state what is missing clearly before offering cautious general guidance.
     """
 
     try:
-        response = await llm.ainvoke(prompt)
+        response = await rag_llm.ainvoke(prompt)
         return {"result": response.content, "source": f"Source: {', '.join(sources)}"}
     except Exception as e:
         return {"result": f"System Error: {str(e)}", "source": "System"}

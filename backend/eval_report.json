@@ -1,0 +1,1709 @@
+{
+  "summary": {
+    "eval_mode": "offline",
+    "total_queries": 100,
+    "constitution": {
+      "count": 84,
+      "baseline_bm25_hit_at_1_pct": 83.33,
+      "baseline_bm25_hit_at_3_pct": 95.24,
+      "baseline_bm25_mrr": 0.8869,
+      "hybrid_hit_at_1_pct": 91.67,
+      "hybrid_hit_at_3_pct": 98.81,
+      "hybrid_mrr": 0.9484
+    },
+    "bns": {
+      "count": 16,
+      "legacy_topic_only_hit_at_1_pct": 50.0,
+      "upgraded_hit_at_1_pct": 100.0,
+      "upgraded_hit_at_3_pct": 100.0
+    },
+    "overall_retrieval_hit_at_1_pct": 93.0,
+    "overall_retrieval_hit_at_3_pct": 99.0,
+    "statistics": {
+      "wilson_95_ci_hit_at_1_pct": [
+        86.25,
+        96.57
+      ],
+      "wilson_95_ci_hit_at_3_pct": [
+        94.55,
+        99.82
+      ],
+      "one_proportion_test_hit_at_3": {
+        "target_pct": 85.0,
+        "z_stat": 3.9208,
+        "z_p_value": 4.4e-05,
+        "exact_binomial_p_value": 2e-06
+      },
+      "mcnemar_paired_hit_at_1": {
+        "both_pass": 77,
+        "both_fail": 6,
+        "baseline_only_b": 1,
+        "upgraded_only_c": 16,
+        "two_sided_p_value": 0.000275
+      },
+      "mcnemar_paired_hit_at_3": {
+        "both_pass": 88,
+        "both_fail": 1,
+        "baseline_only_b": 0,
+        "upgraded_only_c": 11,
+        "two_sided_p_value": 0.000977
+      },
+      "permutation_test_constitution_mrr": {
+        "mean_diff": 0.0615,
+        "resamples": 10000,
+        "two_sided_p_value": 0.011899
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "c1",
+      "mode": "constitution",
+      "query": "What does the Preamble of India declare?",
+      "expected": "Preamble",
+      "bm25_only_top3": [
+        "Preamble",
+        "Article 201",
+        "Article 289"
+      ],
+      "hybrid_top3": [
+        "Preamble",
+        "Article 201",
+        "Article 289"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c2",
+      "mode": "constitution",
+      "query": "Explain Article 1 of the Indian Constitution",
+      "expected": "Article 1",
+      "bm25_only_top3": [
+        "Article 239A",
+        "Article 394A",
+        "Article 246"
+      ],
+      "hybrid_top3": [
+        "Article 1",
+        "Article 243B",
+        "Article 168"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c3",
+      "mode": "constitution",
+      "query": "How can Parliament alter boundaries or form new States?",
+      "expected": "Article 3",
+      "bm25_only_top3": [
+        "Article 3",
+        "Article 2",
+        "Article 150"
+      ],
+      "hybrid_top3": [
+        "Article 3",
+        "Article 2",
+        "Article 150"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c4",
+      "mode": "constitution",
+      "query": "What does Article 14 say about equality?",
+      "expected": "Article 14",
+      "bm25_only_top3": [
+        "Article 14",
+        "Article 31C",
+        "Preamble"
+      ],
+      "hybrid_top3": [
+        "Article 14",
+        "Article 16",
+        "Article 31C"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c5",
+      "mode": "constitution",
+      "query": "Prohibition of discrimination on grounds of religion, race, caste, sex or place of birth",
+      "expected": "Article 15",
+      "bm25_only_top3": [
+        "Article 15",
+        "Article 325",
+        "Article 23"
+      ],
+      "hybrid_top3": [
+        "Article 15",
+        "Article 325",
+        "Article 23"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c6",
+      "mode": "constitution",
+      "query": "Equality of opportunity in public employment",
+      "expected": "Article 16",
+      "bm25_only_top3": [
+        "Article 16",
+        "Article 319",
+        "Preamble"
+      ],
+      "hybrid_top3": [
+        "Article 16",
+        "Article 319",
+        "Article 311"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c7",
+      "mode": "constitution",
+      "query": "Which article abolishes untouchability?",
+      "expected": "Article 17",
+      "bm25_only_top3": [
+        "Article 17",
+        "Article 363A",
+        "Article 230"
+      ],
+      "hybrid_top3": [
+        "Article 17",
+        "Article 363A",
+        "Article 230"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c8",
+      "mode": "constitution",
+      "query": "Abolition of titles by the State",
+      "expected": "Article 18",
+      "bm25_only_top3": [
+        "Article 18",
+        "Article 169",
+        "Article 17"
+      ],
+      "hybrid_top3": [
+        "Article 18",
+        "Article 17",
+        "Article 169"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c9",
+      "mode": "constitution",
+      "query": "Freedom of speech and expression in India",
+      "expected": "Article 19",
+      "bm25_only_top3": [
+        "Article 19",
+        "Article 105",
+        "Article 194"
+      ],
+      "hybrid_top3": [
+        "Article 19",
+        "Article 301",
+        "Article 27"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c10",
+      "mode": "constitution",
+      "query": "Protection against double jeopardy and self-incrimination",
+      "expected": "Article 20",
+      "bm25_only_top3": [
+        "Article 20",
+        "Article 361",
+        "Article 40"
+      ],
+      "hybrid_top3": [
+        "Article 20",
+        "Article 361",
+        "Article 22"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c11",
+      "mode": "constitution",
+      "query": "What is Article 21 protection of life and personal liberty?",
+      "expected": "Article 21",
+      "bm25_only_top3": [
+        "Article 21",
+        "Article 48A",
+        "Preamble"
+      ],
+      "hybrid_top3": [
+        "Article 21",
+        "Article 48A",
+        "Article 361"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c12",
+      "mode": "constitution",
+      "query": "Right to free and compulsory education for children aged 6 to 14",
+      "expected": "Article 21A",
+      "bm25_only_top3": [
+        "Article 45",
+        "Article 21A",
+        "Article 31"
+      ],
+      "hybrid_top3": [
+        "Article 45",
+        "Article 21A",
+        "Article 31"
+      ],
+      "hybrid_rank": 2
+    },
+    {
+      "id": "c13",
+      "mode": "constitution",
+      "query": "Protection against arrest and detention in certain cases",
+      "expected": "Article 22",
+      "bm25_only_top3": [
+        "Article 22",
+        "Article 361",
+        "Article 20"
+      ],
+      "hybrid_top3": [
+        "Article 22",
+        "Article 361",
+        "Article 20"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c14",
+      "mode": "constitution",
+      "query": "Prohibition of human trafficking and forced labour",
+      "expected": "Article 23",
+      "bm25_only_top3": [
+        "Article 23",
+        "Article 33",
+        "Article 24"
+      ],
+      "hybrid_top3": [
+        "Article 23",
+        "Article 24",
+        "Article 33"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c15",
+      "mode": "constitution",
+      "query": "Prohibition of employment of children in factories",
+      "expected": "Article 24",
+      "bm25_only_top3": [
+        "Article 24",
+        "Article 319",
+        "Article 45"
+      ],
+      "hybrid_top3": [
+        "Article 24",
+        "Article 319",
+        "Article 45"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c16",
+      "mode": "constitution",
+      "query": "Freedom of conscience and right to profess, practise and propagate religion",
+      "expected": "Article 25",
+      "bm25_only_top3": [
+        "Article 25",
+        "Article 26",
+        "Article 27"
+      ],
+      "hybrid_top3": [
+        "Article 25",
+        "Article 27",
+        "Article 26"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c17",
+      "mode": "constitution",
+      "query": "Right of minorities to establish and administer educational institutions",
+      "expected": "Article 30",
+      "bm25_only_top3": [
+        "Article 30",
+        "Article 28",
+        "Article 29"
+      ],
+      "hybrid_top3": [
+        "Article 30",
+        "Article 28",
+        "Article 29"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c18",
+      "mode": "constitution",
+      "query": "Right to move the Supreme Court for enforcement of Fundamental Rights",
+      "expected": "Article 32",
+      "bm25_only_top3": [
+        "Article 32",
+        "Article 359",
+        "Article 125"
+      ],
+      "hybrid_top3": [
+        "Article 32",
+        "Article 359",
+        "Article 13"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c19",
+      "mode": "constitution",
+      "query": "Equal justice and free legal aid under Directive Principles",
+      "expected": "Article 39A",
+      "bm25_only_top3": [
+        "Article 39A",
+        "Article 31C",
+        "Article 39"
+      ],
+      "hybrid_top3": [
+        "Article 39A",
+        "Article 31C",
+        "Article 39"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c20",
+      "mode": "constitution",
+      "query": "Organisation of village panchayats",
+      "expected": "Article 40",
+      "bm25_only_top3": [
+        "Article 40",
+        "Article 243",
+        "Article 243C"
+      ],
+      "hybrid_top3": [
+        "Article 40",
+        "Article 243",
+        "Article 243B"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c21",
+      "mode": "constitution",
+      "query": "Uniform civil code for the citizens across India",
+      "expected": "Article 44",
+      "bm25_only_top3": [
+        "Article 44",
+        "Article 144",
+        "Article 310"
+      ],
+      "hybrid_top3": [
+        "Article 44",
+        "Article 144",
+        "Article 133"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c22",
+      "mode": "constitution",
+      "query": "Protection and improvement of environment and safeguarding of forests and wild life",
+      "expected": "Article 48A",
+      "bm25_only_top3": [
+        "Article 48A",
+        "Article 51A",
+        "Article 21"
+      ],
+      "hybrid_top3": [
+        "Article 48A",
+        "Article 51A",
+        "Article 21"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c23",
+      "mode": "constitution",
+      "query": "Separation of judiciary from executive",
+      "expected": "Article 50",
+      "bm25_only_top3": [
+        "Article 50",
+        "Article 162",
+        "Article 73"
+      ],
+      "hybrid_top3": [
+        "Article 50",
+        "Article 162",
+        "Article 154"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c24",
+      "mode": "constitution",
+      "query": "What are the Fundamental Duties under Article 51A?",
+      "expected": "Article 51A",
+      "bm25_only_top3": [
+        "Article 51A",
+        "Article 37",
+        "Article 268"
+      ],
+      "hybrid_top3": [
+        "Article 51A",
+        "Article 13",
+        "Article 37"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c25",
+      "mode": "constitution",
+      "query": "Procedure for impeachment of the President of India",
+      "expected": "Article 61",
+      "bm25_only_top3": [
+        "Article 61",
+        "Article 56",
+        "Article 118"
+      ],
+      "hybrid_top3": [
+        "Article 61",
+        "Article 56",
+        "Article 255"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c26",
+      "mode": "constitution",
+      "query": "Power of President to grant pardons or commute sentences",
+      "expected": "Article 72",
+      "bm25_only_top3": [
+        "Article 161",
+        "Article 72",
+        "Article 134"
+      ],
+      "hybrid_top3": [
+        "Article 161",
+        "Article 72",
+        "Article 363A"
+      ],
+      "hybrid_rank": 2
+    },
+    {
+      "id": "c27",
+      "mode": "constitution",
+      "query": "Attorney-General for India appointment and duties",
+      "expected": "Article 76",
+      "bm25_only_top3": [
+        "Article 76",
+        "Article 88",
+        "Article 165"
+      ],
+      "hybrid_top3": [
+        "Article 76",
+        "Article 88",
+        "Article 165"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c28",
+      "mode": "constitution",
+      "query": "Joint sitting of both Houses of Parliament",
+      "expected": "Article 108",
+      "bm25_only_top3": [
+        "Article 108",
+        "Article 88",
+        "Article 118"
+      ],
+      "hybrid_top3": [
+        "Article 108",
+        "Article 88",
+        "Article 100"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c29",
+      "mode": "constitution",
+      "query": "What is the definition of a Money Bill?",
+      "expected": "Article 110",
+      "bm25_only_top3": [
+        "Article 110",
+        "Article 199",
+        "Article 109"
+      ],
+      "hybrid_top3": [
+        "Article 110",
+        "Article 199",
+        "Article 109"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c30",
+      "mode": "constitution",
+      "query": "Power of President to promulgate Ordinances during recess of Parliament",
+      "expected": "Article 123",
+      "bm25_only_top3": [
+        "Article 123",
+        "Article 239B",
+        "Article 213"
+      ],
+      "hybrid_top3": [
+        "Article 123",
+        "Article 239B",
+        "Article 213"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c31",
+      "mode": "constitution",
+      "query": "Establishment and constitution of the Supreme Court",
+      "expected": "Article 124",
+      "bm25_only_top3": [
+        "Article 134",
+        "Article 124",
+        "Article 374"
+      ],
+      "hybrid_top3": [
+        "Article 124",
+        "Article 134",
+        "Article 140"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c32",
+      "mode": "constitution",
+      "query": "Advisory jurisdiction of Supreme Court on President's consultation",
+      "expected": "Article 143",
+      "bm25_only_top3": [
+        "Article 127",
+        "Article 138",
+        "Article 143"
+      ],
+      "hybrid_top3": [
+        "Article 143",
+        "Article 138",
+        "Article 127"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c33",
+      "mode": "constitution",
+      "query": "Comptroller and Auditor-General of India",
+      "expected": "Article 148",
+      "bm25_only_top3": [
+        "Article 148",
+        "Article 377",
+        "Article 149"
+      ],
+      "hybrid_top3": [
+        "Article 377",
+        "Article 149",
+        "Article 148"
+      ],
+      "hybrid_rank": 3
+    },
+    {
+      "id": "c34",
+      "mode": "constitution",
+      "query": "Power of High Courts to issue writs",
+      "expected": "Article 226",
+      "bm25_only_top3": [
+        "Article 226",
+        "Article 139",
+        "Article 32"
+      ],
+      "hybrid_top3": [
+        "Article 226",
+        "Article 139",
+        "Article 132"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c35",
+      "mode": "constitution",
+      "query": "Role and constitution of the Finance Commission",
+      "expected": "Article 280",
+      "bm25_only_top3": [
+        "Article 281",
+        "Article 264",
+        "Article 280"
+      ],
+      "hybrid_top3": [
+        "Article 281",
+        "Article 243I",
+        "Article 280"
+      ],
+      "hybrid_rank": 3
+    },
+    {
+      "id": "c36",
+      "mode": "constitution",
+      "query": "Right to property under Article 300A",
+      "expected": "Article 300A",
+      "bm25_only_top3": [
+        "Article 300A",
+        "Article 295",
+        "Article 294"
+      ],
+      "hybrid_top3": [
+        "Article 300A",
+        "Article 294",
+        "Article 295"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c37",
+      "mode": "constitution",
+      "query": "Superintendence, direction and control of elections by Election Commission",
+      "expected": "Article 324",
+      "bm25_only_top3": [
+        "Article 243ZA",
+        "Article 324",
+        "Article 243K"
+      ],
+      "hybrid_top3": [
+        "Article 324",
+        "Article 243ZA",
+        "Article 243K"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c38",
+      "mode": "constitution",
+      "query": "Proclamation of National Emergency",
+      "expected": "Article 352",
+      "bm25_only_top3": [
+        "Article 353",
+        "Article 358",
+        "Article 250"
+      ],
+      "hybrid_top3": [
+        "Article 250",
+        "Article 353",
+        "Article 354"
+      ],
+      "hybrid_rank": null
+    },
+    {
+      "id": "c39",
+      "mode": "constitution",
+      "query": "President's rule on failure of constitutional machinery in States",
+      "expected": "Article 356",
+      "bm25_only_top3": [
+        "Article 239AB",
+        "Article 32A",
+        "Article 365"
+      ],
+      "hybrid_top3": [
+        "Article 239AB",
+        "Article 356",
+        "Article 32A"
+      ],
+      "hybrid_rank": 2
+    },
+    {
+      "id": "c40",
+      "mode": "constitution",
+      "query": "Provisions as to financial emergency",
+      "expected": "Article 360",
+      "bm25_only_top3": [
+        "Article 354",
+        "Article 358",
+        "Article 353"
+      ],
+      "hybrid_top3": [
+        "Article 354",
+        "Article 360",
+        "Article 358"
+      ],
+      "hybrid_rank": 2
+    },
+    {
+      "id": "c41",
+      "mode": "constitution",
+      "query": "Power of Parliament to amend the Constitution under Article 368",
+      "expected": "Article 368",
+      "bm25_only_top3": [
+        "Article 239A",
+        "Article 4",
+        "Article 368"
+      ],
+      "hybrid_top3": [
+        "Article 368",
+        "Article 4",
+        "Article 239A"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c42",
+      "mode": "constitution",
+      "query": "Official language of the Union Hindi in Devanagari script",
+      "expected": "Article 343",
+      "bm25_only_top3": [
+        "Article 343",
+        "Article 346",
+        "Article 345"
+      ],
+      "hybrid_top3": [
+        "Article 343",
+        "Article 346",
+        "Article 345"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c43",
+      "mode": "constitution",
+      "query": "What does Article 2 say about admission of new States?",
+      "expected": "Article 2",
+      "bm25_only_top3": [
+        "Article 2",
+        "Article 3",
+        "Article 29"
+      ],
+      "hybrid_top3": [
+        "Article 2",
+        "Article 3",
+        "Article 29"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c44",
+      "mode": "constitution",
+      "query": "Explain Article 12 definition of the State",
+      "expected": "Article 12",
+      "bm25_only_top3": [
+        "Article 12",
+        "Article 152",
+        "Article 36"
+      ],
+      "hybrid_top3": [
+        "Article 12",
+        "Article 152",
+        "Article 36"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c45",
+      "mode": "constitution",
+      "query": "Article 13 laws inconsistent with fundamental rights",
+      "expected": "Article 13",
+      "bm25_only_top3": [
+        "Article 13",
+        "Article 31C",
+        "Article 31D"
+      ],
+      "hybrid_top3": [
+        "Article 13",
+        "Article 31C",
+        "Article 31D"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c46",
+      "mode": "constitution",
+      "query": "Freedom to manage religious affairs",
+      "expected": "Article 26",
+      "bm25_only_top3": [
+        "Article 26",
+        "Article 25",
+        "Article 28"
+      ],
+      "hybrid_top3": [
+        "Article 26",
+        "Article 28",
+        "Article 27"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c47",
+      "mode": "constitution",
+      "query": "Freedom as to payment of taxes for promotion of any particular religion",
+      "expected": "Article 27",
+      "bm25_only_top3": [
+        "Article 27",
+        "Article 25",
+        "Article 26"
+      ],
+      "hybrid_top3": [
+        "Article 27",
+        "Article 25",
+        "Article 26"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c48",
+      "mode": "constitution",
+      "query": "Religious instruction in educational institutions under Article 28",
+      "expected": "Article 28",
+      "bm25_only_top3": [
+        "Article 28",
+        "Article 30",
+        "Article 26"
+      ],
+      "hybrid_top3": [
+        "Article 28",
+        "Article 30",
+        "Article 26"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c49",
+      "mode": "constitution",
+      "query": "Validation of certain Acts and Regulations under Ninth Schedule Article 31B",
+      "expected": "Article 31B",
+      "bm25_only_top3": [
+        "Article 31B",
+        "Article 348",
+        "Article 318"
+      ],
+      "hybrid_top3": [
+        "Article 31B",
+        "Article 348",
+        "Article 318"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c50",
+      "mode": "constitution",
+      "query": "State to secure a social order for the promotion of welfare of the people",
+      "expected": "Article 38",
+      "bm25_only_top3": [
+        "Article 38",
+        "Article 46",
+        "Preamble"
+      ],
+      "hybrid_top3": [
+        "Article 38",
+        "Article 46",
+        "Article 339"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c51",
+      "mode": "constitution",
+      "query": "Right to work, to education and to public assistance in certain cases",
+      "expected": "Article 41",
+      "bm25_only_top3": [
+        "Article 41",
+        "Article 21A",
+        "Article 371"
+      ],
+      "hybrid_top3": [
+        "Article 41",
+        "Article 21A",
+        "Article 323"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c52",
+      "mode": "constitution",
+      "query": "Living wage and decent standard of life for workers",
+      "expected": "Article 43",
+      "bm25_only_top3": [
+        "Article 43",
+        "Article 47",
+        "Article 21"
+      ],
+      "hybrid_top3": [
+        "Article 43",
+        "Article 47",
+        "Article 21"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c53",
+      "mode": "constitution",
+      "query": "Participation of workers in management of industries",
+      "expected": "Article 43A",
+      "bm25_only_top3": [
+        "Article 43A",
+        "Article 43",
+        "Article 243ZO"
+      ],
+      "hybrid_top3": [
+        "Article 43A",
+        "Article 43",
+        "Article 243ZO"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c54",
+      "mode": "constitution",
+      "query": "Duty of the State to raise the level of nutrition and improve public health",
+      "expected": "Article 47",
+      "bm25_only_top3": [
+        "Article 47",
+        "Article 51A",
+        "Article 243"
+      ],
+      "hybrid_top3": [
+        "Article 47",
+        "Article 51A",
+        "Article 48A"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c55",
+      "mode": "constitution",
+      "query": "Organisation of agriculture and animal husbandry and prohibiting slaughter of cows",
+      "expected": "Article 48",
+      "bm25_only_top3": [
+        "Article 48",
+        "Article 33",
+        "Article 40"
+      ],
+      "hybrid_top3": [
+        "Article 48",
+        "Article 40",
+        "Article 33"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c56",
+      "mode": "constitution",
+      "query": "Protection of monuments and places and objects of national importance",
+      "expected": "Article 49",
+      "bm25_only_top3": [
+        "Article 49",
+        "Article 257",
+        "Article 31D"
+      ],
+      "hybrid_top3": [
+        "Article 49",
+        "Article 257",
+        "Article 31D"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c57",
+      "mode": "constitution",
+      "query": "Promotion of international peace and security",
+      "expected": "Article 51",
+      "bm25_only_top3": [
+        "Article 51",
+        "Article 253",
+        "Article 27"
+      ],
+      "hybrid_top3": [
+        "Article 51",
+        "Article 253",
+        "Article 27"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c58",
+      "mode": "constitution",
+      "query": "Explain Article 52 The President of India",
+      "expected": "Article 52",
+      "bm25_only_top3": [
+        "Article 52",
+        "Article 65",
+        "Article 71"
+      ],
+      "hybrid_top3": [
+        "Article 52",
+        "Article 65",
+        "Article 71"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c59",
+      "mode": "constitution",
+      "query": "Executive power of the Union vested in the President",
+      "expected": "Article 53",
+      "bm25_only_top3": [
+        "Article 53",
+        "Article 260",
+        "Article 154"
+      ],
+      "hybrid_top3": [
+        "Article 53",
+        "Article 260",
+        "Article 154"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c60",
+      "mode": "constitution",
+      "query": "Electoral college for Election of President",
+      "expected": "Article 54",
+      "bm25_only_top3": [
+        "Article 54",
+        "Article 71",
+        "Article 66"
+      ],
+      "hybrid_top3": [
+        "Article 54",
+        "Article 71",
+        "Article 66"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c61",
+      "mode": "constitution",
+      "query": "Article 63 The Vice-President of India",
+      "expected": "Article 63",
+      "bm25_only_top3": [
+        "Article 63",
+        "Article 71",
+        "Article 67"
+      ],
+      "hybrid_top3": [
+        "Article 63",
+        "Article 71",
+        "Article 67"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c62",
+      "mode": "constitution",
+      "query": "Council of Ministers to aid and advise President under Article 74",
+      "expected": "Article 74",
+      "bm25_only_top3": [
+        "Article 74",
+        "Article 163",
+        "Article 78"
+      ],
+      "hybrid_top3": [
+        "Article 74",
+        "Article 163",
+        "Article 78"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c63",
+      "mode": "constitution",
+      "query": "Article 75 appointment of Prime Minister and collective responsibility to House of the People",
+      "expected": "Article 75",
+      "bm25_only_top3": [
+        "Article 75",
+        "Article 78",
+        "Article 352"
+      ],
+      "hybrid_top3": [
+        "Article 75",
+        "Article 78",
+        "Article 352"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c64",
+      "mode": "constitution",
+      "query": "Composition of the Council of States Rajya Sabha under Article 80",
+      "expected": "Article 80",
+      "bm25_only_top3": [
+        "Article 80",
+        "Article 243A",
+        "Article 243R"
+      ],
+      "hybrid_top3": [
+        "Article 80",
+        "Article 243A",
+        "Article 243R"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c65",
+      "mode": "constitution",
+      "query": "Composition of the House of the People Lok Sabha under Article 81",
+      "expected": "Article 81",
+      "bm25_only_top3": [
+        "Article 331",
+        "Article 81",
+        "Article 243A"
+      ],
+      "hybrid_top3": [
+        "Article 81",
+        "Article 331",
+        "Article 243A"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c66",
+      "mode": "constitution",
+      "query": "Sessions of Parliament, prorogation and dissolution",
+      "expected": "Article 85",
+      "bm25_only_top3": [
+        "Article 85",
+        "Article 174",
+        "Article 107"
+      ],
+      "hybrid_top3": [
+        "Article 85",
+        "Article 174",
+        "Article 107"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c67",
+      "mode": "constitution",
+      "query": "Speaker and Deputy Speaker of the House of the People",
+      "expected": "Article 93",
+      "bm25_only_top3": [
+        "Article 93",
+        "Article 94",
+        "Article 95"
+      ],
+      "hybrid_top3": [
+        "Article 93",
+        "Article 94",
+        "Article 95"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c68",
+      "mode": "constitution",
+      "query": "Powers and privileges of Houses of Parliament and MPs",
+      "expected": "Article 105",
+      "bm25_only_top3": [
+        "Article 105",
+        "Article 125",
+        "Article 59"
+      ],
+      "hybrid_top3": [
+        "Article 105",
+        "Article 194",
+        "Article 125"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c69",
+      "mode": "constitution",
+      "query": "Annual financial statement Union Budget under Article 112",
+      "expected": "Article 112",
+      "bm25_only_top3": [
+        "Article 115",
+        "Article 112",
+        "Article 202"
+      ],
+      "hybrid_top3": [
+        "Article 112",
+        "Article 115",
+        "Article 202"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c70",
+      "mode": "constitution",
+      "query": "Supreme Court to be a court of record",
+      "expected": "Article 129",
+      "bm25_only_top3": [
+        "Article 129",
+        "Article 215",
+        "Article 261"
+      ],
+      "hybrid_top3": [
+        "Article 129",
+        "Article 215",
+        "Article 261"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c71",
+      "mode": "constitution",
+      "query": "Original jurisdiction of the Supreme Court in Centre-State disputes",
+      "expected": "Article 131",
+      "bm25_only_top3": [
+        "Article 131",
+        "Article 262",
+        "Article 138"
+      ],
+      "hybrid_top3": [
+        "Article 131",
+        "Article 262",
+        "Article 363"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c72",
+      "mode": "constitution",
+      "query": "Special leave to appeal by the Supreme Court under Article 136",
+      "expected": "Article 136",
+      "bm25_only_top3": [
+        "Article 136",
+        "Article 374",
+        "Article 133"
+      ],
+      "hybrid_top3": [
+        "Article 136",
+        "Article 133",
+        "Article 132"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c73",
+      "mode": "constitution",
+      "query": "Review of judgments or orders by the Supreme Court",
+      "expected": "Article 137",
+      "bm25_only_top3": [
+        "Article 137",
+        "Article 145",
+        "Article 374"
+      ],
+      "hybrid_top3": [
+        "Article 137",
+        "Article 145",
+        "Article 136"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c74",
+      "mode": "constitution",
+      "query": "Law declared by Supreme Court to be binding on all courts",
+      "expected": "Article 141",
+      "bm25_only_top3": [
+        "Article 141",
+        "Article 71",
+        "Article 129"
+      ],
+      "hybrid_top3": [
+        "Article 141",
+        "Article 129",
+        "Article 71"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c75",
+      "mode": "constitution",
+      "query": "Appointment of Governor under Article 155",
+      "expected": "Article 155",
+      "bm25_only_top3": [
+        "Article 155",
+        "Article 157",
+        "Article 153"
+      ],
+      "hybrid_top3": [
+        "Article 155",
+        "Article 157",
+        "Article 153"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c76",
+      "mode": "constitution",
+      "query": "Power of Governor to grant pardons or commute sentences",
+      "expected": "Article 161",
+      "bm25_only_top3": [
+        "Article 161",
+        "Article 72",
+        "Article 134"
+      ],
+      "hybrid_top3": [
+        "Article 161",
+        "Article 72",
+        "Article 205"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c77",
+      "mode": "constitution",
+      "query": "Advocate-General for the State under Article 165",
+      "expected": "Article 165",
+      "bm25_only_top3": [
+        "Article 165",
+        "Article 177",
+        "Article 217"
+      ],
+      "hybrid_top3": [
+        "Article 165",
+        "Article 177",
+        "Article 217"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c78",
+      "mode": "constitution",
+      "query": "Power of Governor to promulgate Ordinances during recess of State Legislature",
+      "expected": "Article 213",
+      "bm25_only_top3": [
+        "Article 213",
+        "Article 239B",
+        "Article 123"
+      ],
+      "hybrid_top3": [
+        "Article 213",
+        "Article 123",
+        "Article 239B"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c79",
+      "mode": "constitution",
+      "query": "Special provisions with respect to Delhi under Article 239AA",
+      "expected": "Article 239AA",
+      "bm25_only_top3": [
+        "Article 239AB",
+        "Article 239AA",
+        "Article 130"
+      ],
+      "hybrid_top3": [
+        "Article 239AA",
+        "Article 239AB",
+        "Article 130"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c80",
+      "mode": "constitution",
+      "query": "All-India services creation by Council of States resolution",
+      "expected": "Article 312",
+      "bm25_only_top3": [
+        "Article 312",
+        "Article 169",
+        "Article 90"
+      ],
+      "hybrid_top3": [
+        "Article 312",
+        "Article 169",
+        "Article 92"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c81",
+      "mode": "constitution",
+      "query": "Public Service Commissions for the Union and for the States",
+      "expected": "Article 315",
+      "bm25_only_top3": [
+        "Article 315",
+        "Article 319",
+        "Article 321"
+      ],
+      "hybrid_top3": [
+        "Article 315",
+        "Article 321",
+        "Article 319"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c82",
+      "mode": "constitution",
+      "query": "Elections on the basis of adult suffrage under Article 326",
+      "expected": "Article 326",
+      "bm25_only_top3": [
+        "Article 326",
+        "Article 82",
+        "Article 170"
+      ],
+      "hybrid_top3": [
+        "Article 326",
+        "Article 82",
+        "Article 170"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c83",
+      "mode": "constitution",
+      "query": "National Commission for Scheduled Castes under Article 338",
+      "expected": "Article 338",
+      "bm25_only_top3": [
+        "Article 338",
+        "Article 338A",
+        "Article 335"
+      ],
+      "hybrid_top3": [
+        "Article 338",
+        "Article 338A",
+        "Article 46"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "c84",
+      "mode": "constitution",
+      "query": "Freedom of trade, commerce and intercourse throughout India",
+      "expected": "Article 301",
+      "bm25_only_top3": [
+        "Article 301",
+        "Article 302",
+        "Article 304"
+      ],
+      "hybrid_top3": [
+        "Article 301",
+        "Article 302",
+        "Article 304"
+      ],
+      "hybrid_rank": 1
+    },
+    {
+      "id": "b1",
+      "mode": "bns",
+      "query": "What is the new BNS section replacing IPC 302 for murder?",
+      "expected": "BNS Section 103",
+      "legacy_topic_only": [
+        "BNS Section 103"
+      ],
+      "upgraded_bns_top3": [
+        "BNS Section 103",
+        "BNS Section 152",
+        "BNS Section 318"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b2",
+      "mode": "bns",
+      "query": "What replaced IPC 420 for cheating and online scams?",
+      "expected": "BNS Section 318",
+      "legacy_topic_only": [
+        "BNS Section 318"
+      ],
+      "upgraded_bns_top3": [
+        "BNS Section 318",
+        "BNS Section 152"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b3",
+      "mode": "bns",
+      "query": "Is sedition IPC 124A repealed in BNS?",
+      "expected": "BNS Section 152",
+      "legacy_topic_only": [],
+      "upgraded_bns_top3": [
+        "BNS Section 152",
+        "BNS Section 318"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b4",
+      "mode": "bns",
+      "query": "Punishment for theft and petty theft community service in BNS",
+      "expected": "BNS Section 303",
+      "legacy_topic_only": [
+        "BNS Section 303"
+      ],
+      "upgraded_bns_top3": [
+        "BNS Section 303",
+        "BNS Section 356",
+        "BNS Section 103"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b5",
+      "mode": "bns",
+      "query": "Which BNS section covers mob lynching?",
+      "expected": "BNS Section 103(2)",
+      "legacy_topic_only": [
+        "BNS Section 103(2)"
+      ],
+      "upgraded_bns_top3": [
+        "BNS Section 103(2)",
+        "BNS Section 103",
+        "BNS Section 318"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b6",
+      "mode": "bns",
+      "query": "What is the hit and run punishment under BNS 106?",
+      "expected": "BNS Section 106(2)",
+      "legacy_topic_only": [
+        "BNS Section 106(2)"
+      ],
+      "upgraded_bns_top3": [
+        "BNS Section 106(2)",
+        "BNS Section 103",
+        "BNS Section 152"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b7",
+      "mode": "bns",
+      "query": "Criminal defamation punishment and community service in BNS",
+      "expected": "BNS Section 356",
+      "legacy_topic_only": [
+        "BNS Section 356"
+      ],
+      "upgraded_bns_top3": [
+        "BNS Section 356",
+        "BNS Section 303",
+        "BNS Section 103"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b8",
+      "mode": "bns",
+      "query": "What are the BNS sections for sexual assault / rape?",
+      "expected": "BNS Section 63/64",
+      "legacy_topic_only": [
+        "BNS Section 63/64"
+      ],
+      "upgraded_bns_top3": [
+        "BNS Section 63/64",
+        "BNS Section 152"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b9",
+      "mode": "bns",
+      "query": "Which BNS rule applies to homicide or hatya cases?",
+      "expected": "BNS Section 103",
+      "legacy_topic_only": [],
+      "upgraded_bns_top3": [
+        "BNS Section 103",
+        "BNS Section 152"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b10",
+      "mode": "bns",
+      "query": "Cyber fraud and dhoka punishment under new BNS law",
+      "expected": "BNS Section 318",
+      "legacy_topic_only": [],
+      "upgraded_bns_top3": [
+        "BNS Section 318",
+        "BNS Section 103",
+        "BNS Section 152"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b11",
+      "mode": "bns",
+      "query": "Acts endangering sovereignty replacing desh droh",
+      "expected": "BNS Section 152",
+      "legacy_topic_only": [],
+      "upgraded_bns_top3": [
+        "BNS Section 152",
+        "BNS Section 318"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b12",
+      "mode": "bns",
+      "query": "What replaces IPC 378 for chori or stolen property?",
+      "expected": "BNS Section 303",
+      "legacy_topic_only": [],
+      "upgraded_bns_top3": [
+        "BNS Section 303",
+        "BNS Section 318",
+        "BNS Section 152"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b13",
+      "mode": "bns",
+      "query": "Punishment for group murder by mob of five or more persons",
+      "expected": "BNS Section 103(2)",
+      "legacy_topic_only": [
+        "BNS Section 103"
+      ],
+      "upgraded_bns_top3": [
+        "BNS Section 103(2)",
+        "BNS Section 103",
+        "BNS Section 303"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b14",
+      "mode": "bns",
+      "query": "Negligent driving accident IPC 304A equivalent in BNS",
+      "expected": "BNS Section 106(2)",
+      "legacy_topic_only": [],
+      "upgraded_bns_top3": [
+        "BNS Section 106(2)",
+        "BNS Section 152",
+        "BNS Section 318"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b15",
+      "mode": "bns",
+      "query": "What replaced IPC 499 for libel or slander defamation?",
+      "expected": "BNS Section 356",
+      "legacy_topic_only": [
+        "BNS Section 356"
+      ],
+      "upgraded_bns_top3": [
+        "BNS Section 356",
+        "BNS Section 318",
+        "BNS Section 152"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "b16",
+      "mode": "bns",
+      "query": "Victim identity protection in IPC 375/376 equivalent BNS",
+      "expected": "BNS Section 63/64",
+      "legacy_topic_only": [],
+      "upgraded_bns_top3": [
+        "BNS Section 63/64",
+        "BNS Section 152",
+        "BNS Section 318"
+      ],
+      "rank": 1
+    }
+  ]
+}
