@@ -72,6 +72,11 @@ def _strip_json_fences(content: str) -> str:
     return content
 
 
+@app.get("/")
+def read_root():
+    return {"status": "active", "message": "Samvidhan AI Backend is running"}
+
+
 # --- AI GLOSSARY ENDPOINT ---
 @app.get("/glossary")
 async def get_glossary():

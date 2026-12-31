@@ -1,0 +1,51 @@
+name: Sync Backend to Hugging Face Space
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/sync-hf.yml"
+  workflow_dispatch:
+
+jobs:
+  sync-to-hf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub repository
+        uses: actions/checkout@v4
+
+      - name: Validate HF_TOKEN secret
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::HF_TOKEN repository secret is not set. Add a Hugging Face Write token in Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Clone Hugging Face Space and sync backend files
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+          git clone "https://user:${HF_TOKEN}@huggingface.co/spaces/jain-mayukh/samvidhan-ai" hf-space
+
+          # Copy updated backend code & datasets while preserving the Space's Dockerfile, README.md, and slim requirements.txt
+          cp backend/main.py hf-space/main.py
+          cp backend/rag_utils.py hf-space/rag_utils.py
+          mkdir -p hf-space/Data
+          cp backend/Data/constitution_of_india.json hf-space/Data/constitution_of_india.json
+          cp backend/Data/bns_mapping.json hf-space/Data/bns_mapping.json
+
+          cd hf-space
+          git add main.py rag_utils.py Data/
+          if git diff --staged --quiet; then
+            echo "No changes to deploy to Hugging Face Space."
+            exit 0
+          fi
+
+          git commit -m "Sync backend from GitHub (${{ github.sha }})"
+          git push origin main
